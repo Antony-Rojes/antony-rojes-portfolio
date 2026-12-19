@@ -1,0 +1,3 @@
+cd D:\Projects\antony-rojes-portfolio-main
+npm run build
+firebase deploy --only hosting
