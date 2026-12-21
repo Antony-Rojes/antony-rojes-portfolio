@@ -72,7 +72,15 @@ export default function Navbar() {
         aria-hidden="true"
       />
       <div className="container navbar-inner">
-        <a href="#top" className="brand">
+        <a
+          href="#top"
+          className="brand"
+          onClick={(event) => {
+            event.preventDefault();
+            document.getElementById('top')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            setActiveId('about');
+          }}
+        >
           <span className="brand-dot" aria-hidden="true" />
           {PROFILE.shortName}
         </a>
