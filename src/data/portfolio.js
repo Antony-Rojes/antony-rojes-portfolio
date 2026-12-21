@@ -6,7 +6,7 @@ export const PROFILE = {
     'Computer Science Engineer driven by innovation, analytical thinking, and technological advancement. Passionate about solving complex problems, exploring emerging technologies, and developing practical solutions with a strong emphasis on engineering excellence, adaptability, and continuous learning.',
   location: 'Coimbatore, Tamil Nadu, India',
   email: 'antonyrojesm@gmail.com',
-  resumeUrl: 'assets/Antony_Rojes_Corera_M_Resume.pdf',
+  resumeUrl: 'https://drive.google.com/drive/folders/1AQOByrOkrZW5smu4wdcooewH32JP-nQv?usp=sharing',
   links: {
     linkedin: 'https://www.linkedin.com/in/antont-rojes/',
     github: 'https://github.com/Antony-Rojes',

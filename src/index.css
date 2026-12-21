@@ -1655,3 +1655,118 @@ dialog.cred-dialog::backdrop {
     gap: 0.4rem;
   }
 }
+
+/* Refined glass surfaces, quiet highlights and responsive interaction polish */
+:root {
+  --bg-elevated: rgba(24, 18, 15, 0.54);
+  --bg-elevated-hover: rgba(34, 25, 20, 0.72);
+  --border: rgba(255, 226, 207, 0.11);
+  --border-strong: rgba(255, 157, 109, 0.48);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.12), inset 0 -1px 0 rgba(255, 255, 255, 0.025);
+  --glass-blur: blur(24px) saturate(150%);
+}
+
+.navbar {
+  background: rgba(16, 13, 12, 0.62);
+  border-bottom-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 36px rgba(0, 0, 0, 0.25);
+}
+
+.navbar.scrolled {
+  background: rgba(16, 13, 12, 0.78);
+  border-bottom-color: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 12px 36px rgba(0, 0, 0, 0.34);
+}
+
+.nav-link,
+.icon-btn,
+.hero-social-item,
+.about-row-card,
+.exp-card,
+.project-card,
+.skill-card,
+.cred-card,
+.contact-box {
+  border-color: rgba(255, 255, 255, 0.105);
+  background-color: rgba(255, 255, 255, 0.045);
+  box-shadow: var(--glass-highlight), 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.nav-link:hover,
+.hero-social-item:hover,
+.about-row-card:hover,
+.exp-card:hover,
+.project-card:hover,
+.skill-card:hover,
+.cred-card:hover {
+  border-color: rgba(255, 170, 125, 0.42);
+  background-color: rgba(255, 255, 255, 0.075);
+  box-shadow: var(--glass-highlight), 0 18px 44px rgba(0, 0, 0, 0.3), 0 0 28px rgba(255, 107, 43, 0.1);
+}
+
+.hero-bio-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.075), rgba(28, 20, 17, 0.58) 48%, rgba(255, 107, 43, 0.055));
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.btn-resume {
+  border-radius: 999px;
+  background: linear-gradient(145deg, #ffb07b, #ff783d);
+  box-shadow: 0 5px 18px rgba(255, 107, 43, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn-resume:hover {
+  box-shadow: 0 8px 24px rgba(255, 107, 43, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-resume svg {
+  transition: transform 0.22s ease;
+}
+
+.btn-resume:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.contact-box {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.065), rgba(24, 17, 14, 0.53));
+}
+
+@media (max-width: 880px) {
+  .navbar {
+    height: auto;
+    min-height: var(--nav-height);
+  }
+
+  .navbar-inner {
+    min-height: var(--nav-height);
+  }
+
+  .nav-mobile {
+    background: rgba(16, 13, 12, 0.88);
+    border-bottom-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.3);
+  }
+}
+
+@media (max-width: 420px) {
+  .brand {
+    max-width: calc(100vw - 145px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .btn-resume {
+    min-height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

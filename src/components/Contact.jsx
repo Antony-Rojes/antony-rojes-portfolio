@@ -1,4 +1,4 @@
-import { ArrowUpRight, Code2, Download, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUpRight, Code2, Github, Linkedin, Mail } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import Reveal from './Reveal';
 
@@ -19,10 +19,11 @@ export default function Contact() {
               <div style={{ marginTop: '1.5rem' }}>
                 <a
                   href={PROFILE.resumeUrl}
-                  download="Antony_Rojes_Corera_M_Resume.pdf"
+                  target="_blank"
+                  rel="noreferrer"
                   className="btn btn-primary"
                 >
-                  <Download size={16} /> Download Resume
+                  Resume <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
               </div>
             </div>

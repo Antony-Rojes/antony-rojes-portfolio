@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Download, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 const NAV_ITEMS = [
@@ -57,6 +57,13 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
 
+  const navigateToSection = (event, item) => {
+    event.preventDefault();
+    document.getElementById(item.id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    setActiveId(item.id);
+    setMenuOpen(false);
+  };
+
   return (
     <header className={`navbar ${scrolled ? 'scrolled' : ''}`}>
       <div
@@ -75,7 +82,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              onClick={() => setActiveId(item.id)}
+              onClick={(event) => navigateToSection(event, item)}
               className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
             >
               <span>{item.label}</span>
@@ -86,11 +93,13 @@ export default function Navbar() {
         <div className="nav-actions">
           <a
             href={PROFILE.resumeUrl}
-            download="Antony_Rojes_Corera_M_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
             className="btn-resume"
+            aria-label="Open resume folder in Google Drive (opens in a new tab)"
           >
             <span>Resume</span>
-            <Download size={15} />
+            <ArrowUpRight size={15} aria-hidden="true" />
           </a>
 
           <button
@@ -112,10 +121,7 @@ export default function Navbar() {
               key={item.href}
               href={item.href}
               className={`nav-link ${activeId === item.id ? 'is-active' : ''}`}
-              onClick={() => {
-                setActiveId(item.id);
-                setMenuOpen(false);
-              }}
+              onClick={(event) => navigateToSection(event, item)}
             >
               {item.label}
             </a>
